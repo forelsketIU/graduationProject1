@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}商品与渠道分析{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold text-dark"><i class="bi bi-shop text-primary me-2"></i>商品与渠道分析</h4>
+{% include 'components/filter.html' %}
+<div class="row mb-4">
+    <div class="col-md-5"><div class="card glass-card"><div class="card-body"><div id="categoryChart" class="chart-container"></div></div></div></div>
+    <div class="col-md-7"><div class="card glass-card"><div class="card-body"><div id="discountChart" class="chart-container"></div></div></div></div>
+</div>
+<div class="row mb-5">
+    <div class="col-md-12"><div class="card glass-card"><div class="card-body"><div id="channelChart" class="chart-container" style="height: 450px;"></div></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/channel.js') }}"></script>{% endblock %}

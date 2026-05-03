@@ -1,0 +1,59 @@
+<div class="card mb-4 filter-panel">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-funnel text-primary fs-5 me-2"></i>
+            <h6 class="card-title mb-0 fw-bold text-dark">多维数据过滤 (当前页面联动)</h6>
+        </div>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+            
+            <div class="filter-input-group d-flex align-items-center">
+                <i class="bi bi-person text-muted"></i>
+                <select id="filter-gender" class="form-select" onchange="debouncedUpdate()">
+                    <option value="">全部性别</option>
+                    <option value="Male">男性</option>
+                    <option value="Female">女性</option>
+                </select>
+            </div>
+            
+            <div class="filter-input-group d-flex align-items-center">
+                <i class="bi bi-geo-alt text-muted"></i>
+                <select id="filter-region" class="form-select" onchange="debouncedUpdate()">
+                    <option value="">全部地区</option>
+                    <option value="North">北部</option>
+                    <option value="South">南部</option>
+                    <option value="East">东部</option>
+                    <option value="West">西部</option>
+                </select>
+            </div>
+            
+            <div class="filter-input-group d-flex align-items-center">
+                <i class="bi bi-calendar3 text-muted"></i>
+                <select id="filter-age" class="form-select" onchange="debouncedUpdate()">
+                    <option value="">全部年龄段</option>
+                    <option value="<25">25岁以下</option>
+                    <option value="25-35">25-35岁</option>
+                    <option value="36-50">36-50岁</option>
+                    <option value=">50">50岁以上</option>
+                </select>
+            </div>
+            
+            <div class="filter-input-group d-flex align-items-center">
+                <i class="bi bi-tag text-muted"></i>
+                <select id="filter-category" class="form-select" onchange="debouncedUpdate()">
+                    <option value="">全部品类</option>
+                    <option value="Fashion">服饰</option>
+                    <option value="Electronics">电子产品</option>
+                    <option value="Furniture">家居</option>
+                    <option value="Groceries">生鲜</option>
+                    <option value="Kitchen">厨具</option>
+                </select>
+            </div>
+            
+            <div class="ms-auto">
+                <button class="btn btn-outline-primary shadow-sm fw-bold px-4 rounded-pill" onclick="downloadCSV()">
+                    <i class="bi bi-cloud-download me-1"></i> 导出 CSV
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

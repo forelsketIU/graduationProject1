@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}电商用户行为智能分析系统{% endblock %}</title>
+    
+    <link href="https://cdn.staticfile.org/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.staticfile.org/bootstrap-icons/1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.staticfile.org/echarts/5.4.3/echarts.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f4f7fb; 
+            background-image: radial-gradient(#d9e2ec 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* ====== 侧边栏样式 ====== */
+        .sidebar {
+            height: 100vh;
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+            padding-top: 20px;
+            z-index: 1000;
+            display: flex; /* 新增：用于将退出按钮推至底部 */
+            flex-direction: column;
+        }
+        
+        .sidebar-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1a237e;
+            padding: 0 20px 30px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar .nav-link {
+            color: #5c6b7a;
+            font-weight: 600;
+            padding: 12px 24px;
+            margin: 4px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-link i { margin-right: 10px; font-size: 1.1rem; }
+        .sidebar .nav-link:hover { background: #f0f4f8; color: #2c3e50; }
+        
+        /* 激活状态的菜单项 */
+        .sidebar .nav-link.active {
+            background: #667eea;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ====== 退出按钮专属样式 ====== */
+        .sidebar-footer {
+            margin-top: auto; /* 关键：将容器推至底部 */
+            padding: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .btn-logout {
+            width: 100%;
+            text-align: left;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: #e74c3c;
+            background: transparent;
+            border: 1px solid transparent;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+        .btn-logout:hover {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border-color: rgba(231, 76, 60, 0.2);
+        }
+
+        /* ====== 右侧内容区 ====== */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        /* 全局通用样式 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); background: rgba(255, 255, 255, 0.7); }
+        .chart-container { height: 400px; width: 100%; }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <i class="bi bi-hexagon-fill text-primary me-2"></i> UserAnalytics
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('main.index') }}">
+                        <i class="bi bi-grid-1x2-fill"></i> 数据大屏总览
+                    </a>
+                </li>
+                <li class="nav-item mt-3 mb-1 px-4 text-muted" style="font-size: 0.8rem; font-weight: bold; letter-spacing: 1px;">核心分析模块</li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'behavior' %}active{% endif %}" href="{{ url_for('main.behavior') }}">
+                        <i class="bi bi-activity"></i> 行为与转化分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'channel' %}active{% endif %}" href="{{ url_for('main.channel') }}">
+                        <i class="bi bi-shop"></i> 商品与渠道分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'portrait' %}active{% endif %}" href="{{ url_for('main.portrait') }}">
+                        <i class="bi bi-person-bounding-box"></i> 用户画像与分群
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('main.logout') }}" class="btn-logout" onclick="return confirm('确定要退出系统吗？')">
+                <i class="bi bi-box-arrow-right me-2"></i> 退出登录
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="https://cdn.staticfile.org/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>

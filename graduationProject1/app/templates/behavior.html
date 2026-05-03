@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}行为与转化分析 - 电商分析系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-dark mb-0">
+        <i class="bi bi-activity text-primary me-2"></i>行为与转化深度分析
+    </h4>
+    <span class="badge bg-light text-primary border border-primary-subtle rounded-pill px-3 py-2">
+        <i class="bi bi-graph-up-arrow me-1"></i> 转化路径与归因挖掘
+    </span>
+</div>
+
+{% include 'components/filter.html' %}
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <div id="timeChart" class="chart-container" style="height: 350px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <div id="discountChart" class="chart-container" style="height: 350px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card glass-card">
+            <div class="card-body">
+                <div id="sankeyChart" class="chart-container" style="height: 480px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card glass-card"> <div class="card-body">
+                <div id="loyaltyChart" class="chart-container" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/behavior.js') }}"></script>
+{% endblock %}

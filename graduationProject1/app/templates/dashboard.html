@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}数据大屏总览 - 电商分析系统{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bolder" style="color: #1a237e;">
+        👋 欢迎来到数据大屏总览
+    </h3>
+    <span class="text-muted">实时监控全局业务核心指标与明细</span>
+</div>
+
+{% include 'components/filter.html' %}
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-people-fill me-1 text-primary"></i>筛选用户量</div>
+            <h4 class="mb-1" id="kpi-total">0</h4>
+            <div style="font-size:0.8rem;" class="text-muted">当前维度的总基数</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-cart-check-fill me-1 text-success"></i>购买转化率</div>
+            <h4 class="mb-1" id="kpi-rate">0%</h4>
+            <div id="kpi-rate-diff" style="font-size:0.8rem;">-</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-bag-heart-fill me-1 text-danger"></i>核心复购率</div>
+            <h4 class="mb-1" id="kpi-repurchase">0%</h4>
+            <div id="kpi-repurchase-diff" style="font-size:0.8rem;">-</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-star-fill me-1 text-warning"></i>平均满意度</div>
+            <h4 class="mb-1" id="kpi-sat">0.0</h4>
+            <div id="kpi-sat-diff" style="font-size:0.8rem;">-</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-clock-history me-1 text-info"></i>停留时长(分)</div>
+            <h4 class="mb-1" id="kpi-time">0.0</h4>
+            <div id="kpi-time-diff" style="font-size:0.8rem;">-</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="glass-card p-3">
+            <div class="text-muted mb-1" style="font-size:0.85rem;"><i class="bi bi-phone-vibrate-fill me-1" style="color: #e0c3fc;"></i>客均活跃会话</div>
+            <h4 class="mb-1" id="kpi-session">0.0</h4>
+            <div id="kpi-session-diff" style="font-size:0.8rem;">-</div>
+        </div>
+    </div>
+</div>
+
+<div id="dynamic-alert-container" class="mb-4"></div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <div id="miniCategoryChart" class="chart-container" style="height: 380px;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <div id="miniFunnelChart" class="chart-container" style="height: 380px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card glass-card h-100">
+            <div class="card-body">
+                <div id="miniRadarChart" class="chart-container" style="height: 380px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card glass-card mb-5">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-database-fill-gear text-primary fs-5 me-2"></i>
+                <h6 class="fw-bold text-dark mb-0">底层元数据模块化网格 (Modular Data Grid)</h6>
+            </div>
+            <span class="badge bg-light text-muted border">仅抽样展示当前条件下前 10 条明细</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
+                <thead class="table-light text-muted" style="font-size: 0.85rem;">
+                    <tr>
+                        <th style="width: 15%; padding-left: 15px;">用户画像群组</th>
+                        <th style="width: 15%;">访问环境/来源</th>
+                        <th style="width: 20%;">行为轨迹特征</th>
+                        <th style="width: 20%;">商业价值评估</th>
+                        <th style="width: 15%;">满意度测评</th>
+                        <th style="width: 15%;">交易决策状态</th>
+                    </tr>
+                </thead>
+                <tbody id="snapshot-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}用户画像与分群{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold text-dark"><i class="bi bi-person-bounding-box text-primary me-2"></i>用户画像与算法分群</h4>
+{% include 'components/filter.html' %}
+
+<div class="row mb-4">
+    <div class="col-md-5"><div class="card glass-card h-100"><div class="card-body"><div id="radarChart" class="chart-container" style="height: 480px;"></div></div></div></div>
+    <div class="col-md-7"><div class="card glass-card h-100"><div class="card-body"><div id="scatterChart" class="chart-container" style="height: 480px;"></div></div></div></div>
+</div>
+
+<h5 class="fw-bold text-dark mb-3 mt-4"><i class="bi bi-lightbulb-fill text-warning me-2"></i>AI 聚类特征提取与运营策略</h5>
+<div class="row row-cols-1 row-cols-md-3 row-cols-xl-5 g-3 mb-5" id="insightCardsContainer">
+    </div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/portrait.js') }}"></script>{% endblock %}
